@@ -5,3 +5,6 @@ Customer   ID,CustomerName   ,Email,City,Country
 3,Ravi Kumar,ravi@gmail.com,Chennai,India
 2,Jane Smith,jane@gmail.com,Hyderabad,India
 2,Jane Smith,jane@gmail.com,Hyderabad,India
+footer3: numrows = 3, numcolumns = 5
+footer2: numrows = 3, numcolumns = 5
+footer1: numrows = 3, numcolumns = 5
