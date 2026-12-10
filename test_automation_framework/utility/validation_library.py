@@ -36,6 +36,7 @@ def unique_validation(df,unique_columns):
     print("="*100)
     print("unique validation has started")
     print("="*100)
+    unique_columns = unique_columns.split(",")
     for col in unique_columns:
         unique_df = df.groupby(col).size().reset_index(name='count').query('count>1')
         print("duplicates dataframe")
@@ -53,8 +54,8 @@ def unique_validation(df,unique_columns):
 def null_check(df,not_null_columns):
     print("=" * 100)
     print("Null validation has started")
-    # null_column_list = str(not_null_columns).split(',')
-    for col in not_null_columns:
+    null_column_list = str(not_null_columns).split(',')
+    for col in null_column_list:
         null_rows = df[df[col].isnull()]
         print("null rows", null_rows)
         #null_rows = sqldf(f"select * from df where {col} is null")
@@ -92,3 +93,4 @@ def schema_check(source, target):
         print(diff)
     else:
         print("schema is matching")
+
