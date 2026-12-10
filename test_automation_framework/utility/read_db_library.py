@@ -26,9 +26,8 @@ def read_db_sql_server(database_type,query):
     return df
 
 
-def read_db_snowflake(database_type,query):
-    creds = pd.read_excel("C:\\Users\\Haritha\\PycharmProjects\\etl_automation_oct_2026\\test_automation_framework\\config\\creds_file.xlsx")
-    creds = creds.query(f"database_type == '{database_type}' ")
+def read_db_snowflake():
+
 
     conn = snow.connect(
         user='seenuk8',
@@ -37,7 +36,9 @@ def read_db_snowflake(database_type,query):
         warehouse='COMPUTE_WH',
     )
 
-    df = pd.read_sql(sql=f'select * from CONTACT.PUBLIC.CONTACT_INFO a', con=conn)
+    df = pd.read_sql(sql=f'select * from test_db.test_schema.policy', con=conn)
 
+    print(df)
     return df
 
+read_db_snowflake()
