@@ -6,10 +6,11 @@ def read_db_sql_server(database_type,query):
     creds = pd.read_excel("C:\\Users\\Haritha\\PycharmProjects\\etl_automation_oct_2026\\test_automation_framework\\config\\creds_file.xlsx")
     creds = creds.query(f"database_type == '{database_type}' ")
 
-    username =  creds.at[0,"username"]
-    password = creds.at[0,"password"]
-    host = creds.at[0,"host"]
-    databasename = creds.at[0,"databasename"]
+    username = creds.loc[creds["database_type"] == database_type, "username"].iloc[0]
+    password = creds.loc[creds["database_type"] == database_type, "password"].iloc[0]
+    host = creds.loc[creds["database_type"] == database_type, "host"].iloc[0]
+    databasename = creds.loc[creds["database_type"] == database_type, "databasename"].iloc[0]
+    port = creds.loc[creds["database_type"] == database_type, "PORT"].iloc[0]
 
 
     conn = pyodbc.connect(
@@ -33,9 +34,9 @@ def read_db_snowflake(database_type,query):
     creds = creds.query(f"database_type == '{database_type}' ")
     print(creds)
 
-    username = creds.at[4, "username"]
-    password = creds.at[4, "password"]
-    host = creds.at[4, "host"]
+    username = creds.loc[0, "username"]
+    password = creds.loc[0, "password"]
+    host = creds.loc[0, "host"]
 
 
     conn = snow.connect(
