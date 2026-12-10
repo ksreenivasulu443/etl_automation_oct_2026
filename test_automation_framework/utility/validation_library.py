@@ -1,12 +1,12 @@
 from pandasql import sqldf
-def count_validation(source, target):
+def count_validation(source_df, target_df):
     print("="*100)
     print("Count validations has started")
     print("="*100)
-    if len(source) == len(target): # source.shape[0]==target.shape[0]
-        print(f"source count and target count is matching! source count is {len(source)} and target count is {len(target)}")
+    if len(source_df) == len(target_df): # source.shape[0]==target.shape[0]
+        print(f"source count and target count is matching! source count is {len(source_df)} and target count is {len(target_df)}")
     else:
-        print(f"source count and target count is not matching! source count is {len(source)} and target count is {len(target)}")
+        print(f"source count and target count is not matching! source count is {len(source_df)} and target count is {len(target_df)}")
     print("="*100)
     print("Count validation has completed")
     print("="*100)

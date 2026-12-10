@@ -1,6 +1,7 @@
 import pandas as pd
 from test_automation_framework.utility.read_db_library import read_db
 from test_automation_framework.utility.read_file_library import read_file
+from test_automation_framework.utility.validation_library import count_validation
 
 pd.set_option('display.max_columns', None)
 pd.set_option('display.width', 1000)
@@ -37,4 +38,5 @@ for index, row in test_cases_e.iterrows():
     print(source)
     print("="*100)
     print(target)
+    count_validation(source_df=source,target_df=target)
 
